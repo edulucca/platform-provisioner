@@ -1,0 +1,45 @@
+# catalog-info.yaml — repo myorg/platform-provisioner
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: openapi-platform-provisioner
+  title: API de Provisionamento (Scaffolder)
+  description: Contrato interno usado pelo portal para criar novos repositórios e infraestrutura.
+  tags: [rest, infrastructure]
+  annotations:
+    github.com/project-slug: myorg/platform-provisioner
+spec:
+  type: openapi
+  lifecycle: production
+  owner: group:squad-devex
+  system: devex-platform
+  definition: |
+    openapi: "3.0.0"
+    info:
+      version: 1.0.0
+      title: Provisioner API
+    paths:
+      /provision:
+        post:
+          summary: Cria um novo microsserviço
+
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: platform-provisioner
+  title: Infra Provisioner API
+  description: Orquestrador que executa Terraform/Crossplane baseado nos templates do Backstage.
+  tags: [python, terraform]
+  annotations:
+    github.com/project-slug: myorg/platform-provisioner
+spec:
+  type: service
+  lifecycle: production
+  owner: group:squad-devex
+  system: devex-platform
+  providesApis:
+    - openapi-platform-provisioner
+  dependsOn:
+    - resource:default/k8s-cluster-platform
